@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rasmin's Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(270deg, #000000, #400015, #4b0016, #000000);
+  background-size: 800% 800%;
+      animation: gradientAnimation 10s ease infinite;
+       color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .particle-background {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(#ff8aa610, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    header {
+      width: 100%;
+      padding: 25px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    header h1 { font-size: 28px; font-weight: 700; color: #ff4d73;  }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #fff;
+      opacity: 0.8;
+      transition: 0.3s;
+    }
+    nav a:hover { opacity: 1; color: #ff4d73; }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .hero h2 {
+      font-size: 55px;
+      font-weight: 700;
+      line-height: 1.2;
+      animation: fadeIn 2s ease forwards;
+      opacity: 0;
+    }
+
+    .typing {
+      color: #ff4d73;
+      border-right: 3px solid #ff4d73;
+      padding-right: 5px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-shapes div {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 77, 115, 0.15);
+      animation: float 6s infinite ease-in-out;
+    }
+
+    .shape1 { width: 120px; height: 120px; top: 15%; left: 10%; }
+    .shape2 { width: 80px; height: 80px; bottom: 20%; right: 15%; animation-duration: 8s; }
+    .shape3 { width: 150px; height: 150px; bottom: 10%; left: 50%; animation-duration: 10s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+    }
+
+    /* About Section */
+    .about {
+      padding: 120px 50px;
+      text-align: center;
+      background: #0f0f0f;
+    }
+
+    .about h2 { font-size: 42px; margin-bottom: 40px; color: #ff4d73; }
+
+    .about-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .about-img {
+      width: 450px;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(192, 128, 255, 0.25);
+    }
+
+    .about p {
+      font-size: 16px;
+      max-width: 600px;
+      line-height: 1.5;
+      opacity: 0.8;
+      text-align: justify;
+    }
+
+    /* Personal Information Section */
+.personal-info {
+  padding: 120px 50px;
+  background: #0f0f0f;
+  text-align: center;
+}
+
+.personal-info h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #ff4d73;
+}
+
+.info-box {
+  background: #1a1a1a;
+  padding: 60px 70px;
+  max-width: 1000px;
+  margin: 0 auto 30px auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(255, 77, 115, 0.25);
+  text-align: left;
+}
+
+.info-box p {
+  font-size: 20px;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+/* Resume Button */
+.resume-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #ff4d73;
+  color: #000;
+  font-size: 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.resume-btn:hover {
+  background: #ff8aa6;
+  color: #fff;
+  transform: translateY(-5px);
+}
+
+
+   /* Skills Section */
+.skills {
+  padding: 120px 50px;
+  background: #0f0f0f;
+  text-align: center;
+}
+
+.skills h2 {
+  font-size: 42px;
+  color:#ff4d73;
+  margin-bottom: 50px;
+}
+
+/* Container for hard + soft skills */
+.skills-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 40px;
+}
+
+/* Each category box */
+.skill-category {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(255, 77, 115, 0.25);
+  text-align: left;
+}
+
+.skill-category h3 {
+  color: #ff4d73;
+  margin-bottom: 20px;
+}
+
+/* Individual skill */
+.skill {
+  margin-bottom: 18px;
+}
+
+.skill p {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+/* Progress bars */
+.skill-bar {
+  width: 100%;
+  height: 14px;
+  background: #1c1c1c;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  background:#ff4d73;
+  border-radius: 10px;
+  transition: width 1.5s ease-in-out;
+}
+
+/* On scroll animation */
+.skills.animate .skill-progress {
+  width: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+    /* Certifications / Training Gallery */
+/* Certifications / Training Gallery */
+.certifications {
+  padding: 120px 50px;
+  background: #0f0f0f;
+  text-align: center;
+}
+
+.certifications h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #ff4d73;
+}
+
+.cert-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.cert-card {
+  width: 320px;
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(255, 77, 115, 0.25);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cert-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(255, 77, 115, 0.35);
+}
+
+.cert-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cert-title {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #ff4d73;
+  opacity: 0.9;
+}
+
+/* Lightbox Styling */
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.lightbox-img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+}
+
+    /* Projects Section */
+    .projects {
+      padding: 120px 50px;
+    }
+
+    .projects h2 { text-align: center; font-size: 42px; margin-bottom: 40px; color: #ff4d73; }
+
+    .project-grid { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+
+    .project-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .project-card {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: 350px;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(255, 77, 115, 0.25);
+    }
+
+    .project-card h3 { color:  #ff4d73 }
+    .project-img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+
+    /* Contact Section */
+    .contact {
+      padding: 120px 50px;
+      text-align: center;
+      background: #0f0f0f;
+    }
+
+    .contact h2 { font-size: 40px; margin-bottom: 20px; color:#ff4d73; }
+    .contact p { font-size: 18px; margin-bottom: 20px; opacity: 0.9; }
+
+    .contact-form {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 15px 20px;
+      border-radius: 10px;
+      border: none;
+      background: #1c1c1c;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus { box-shadow: 0 0 15px rgba(192, 128, 255, 0.4); }
+
+    .contact-form button {
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      background: #ff4d73;
+      color: #000;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover { background: #ff8aa6; color: #fff; }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #0c0c0c;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 40px; }
+      header { padding: 20px 30px; }
+      nav a { margin-left: 15px; }
+    }
+    
+    .social-icons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .social-icons a img {
+      width: 40px;
+      height: 40px;
+      transition: transform 0.3s, filter 0.3s;
+    }
+
+    .social-icons a:hover img {
+      transform: scale(1.2);
+       filter: brightness(1.4) drop-shadow(0 0 10px #ff4d73)
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>RRP.</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="particle-background"></div>
+
+  <section class="hero" id="hero">
+    <div class="floating-shapes">
+      <div class="shape1"></div>
+      <div class="shape2"></div>
+      <div class="shape3"></div>
+    </div>
+    <h2>Hi, I'm <span class="typing" id="typing"></span><br />Nice Meeting You!</h2>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About</h2>
+    <div class="about-container">
+      <img src="rasmin suit.jpg" alt="My Photo" class="about-img" />
+      <p>Rasmin is a dedicated computer engineer whose journey into the field is deeply rooted in her childhood. Growing up, her family always dreamed of having an engineer, and although her own aspirations changed as she got older, life led her down a different path—one that eventually guided her toward computer engineering.
+      
+      Even though her dreams once looked different, Rasmin embraced this direction and discovered a genuine passion for the field. She developed a strong interest in hardware troubleshooting, enjoying the challenge of diagnosing problems and improving system performance. Over time, she expanded her expertise into software development, allowing her to create solutions that combine both hardware and software perspectives.
+      
+      Today, Rasmin continues to grow as a professional, driven by curiosity and a commitment to continuous learning. Her story—shaped by family hopes, personal perseverance, and a journey of self-discovery—inspires her to keep striving for excellence as a computer enginee.</p>
+    </div>
+  </section>
+
+  <section class="personal-info" id="personal-info">
+  <h2>Personal Information</h2>
+
+  <div class="info-box">
+    <p><strong>Full Name:</strong> Rasmin Rui Obtinalla Perucho</p>
+    <p><strong>Age:</strong> 22</p>
+    <p><strong>Birthday:</strong> August 12, 2003</p>
+    <p><strong>Gender:</strong> Female</p>
+    <p><strong>Citizenship:</strong> Filipino</p>
+    <p><strong>Phone:</strong> 09647356990</p>
+    <p><strong>Email:</strong> rasminruiperucho@gmail.com</p>
+    <p><strong>Address:</strong> Sta.Rita, Guiguinto, Bulacan, Philippines</p>
+    <p><strong>Languages:</strong> English, Filipino</p>
+  </div>
+
+  <a href="rasmin resume.pdf" class="resume-btn" target="_blank">Download Resume (PDF)</a>
+</section>
+
+<section class="skills" id="skills">
+  <h2>My Skills</h2>
+
+  <div class="skills-wrapper">
+
+    <!-- Hard Skills -->
+    <div class="skill-category">
+      <h3>Hard Skills</h3>
+
+      <div class="skill">
+        <p>Computer System Servicing</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>Hardware Troubleshooting</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 95%;"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>Embedded Systems</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 89%;"></div>
+        </div>
+      </div>
+
+            <div class="skill">
+        <p>Circuit Design</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 85%;"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>Mobile & Web Development</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 86%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soft Skills -->
+    <div class="skill-category">
+      <h3>Soft Skills</h3>
+
+      <div class="skill">
+        <p>Time Management</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>Teamwork & Collaboration</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 85%;"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>Communication</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 80%;"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>Adaptability</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 85%;"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>Problem-Solving</p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 90%;"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+ <section class="certifications" id="certifications">
+  <h2>Certifications & Training</h2>
+
+  <div class="cert-grid">
+
+    <div class="cert-card" onclick="openCert('National Certificate.png')">
+      <img src="National Certificate.png" alt="Computer System Servicing (CSS) NCII" class="cert-img">
+      <p class="cert-title">Computer System Servicing (CSS) NCII</p>
+    </div>
+
+    <div class="cert-card" onclick="openCert('Mathworks Computer Vision Onramp.png')">
+      <img src="Mathworks Computer Vision Onramp.png" alt="Mathworks Computer Vision Onramp Training" class="cert-img">
+      <p class="cert-title">Mathworks Computer Vision Onramp Training</p>
+    </div>
+
+    <div class="cert-card" onclick="openCert('Ai Basics.png')">
+      <img src="Ai Basics.png" alt="Huawei Ai Basics Overview Training" class="cert-img">
+      <p class="cert-title">Huawei Ai Basics Overview Training</p>
+    </div>
+
+    <div class="cert-card" onclick="openCert('Huawei HCAI-AI V4.png')">
+      <img src="Huawei HCAI-AI V4.png" alt="Huawei HCAI-AI V4 Training" class="cert-img">
+      <p class="cert-title">Huawei HCAI-AI V4 Training</p>
+    </div>
+
+    <div class="cert-card" onclick="openCert('Overview of AI.png')">
+      <img src="Overview of AI.png" alt="Huawei Overview of Ai Training" class="cert-img">
+      <p class="cert-title">Huawei Overview of Ai Training</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="certLightbox" class="lightbox" onclick="closeCert()">
+  <span class="close-btn">&times;</span>
+  <img id="lightboxImg" class="lightbox-img">
+</div>
+
+
+  <section class="projects" id="projects">
+    <h2>My Projects</h2>
+    <div class="project-grid">
+      <div class="project-row">
+        <div class="project-card">
+          <img src="Project 1.png" alt="Project One" class="project-img" />
+          <h3>Pompom (Mobile Application Development)</h3>
+          <p>Pompom is a Pomodoro timer mobile application created using Thunkable and designed for download on mobile devices. The app allows users to manage focus sessions through customizable work and break intervals while providing a simple and intuitive interface built with Thunkable’s visual development tools. Core features—such as the timer mechanism, session transitions, and user interaction handling—are implemented using logic blocks to ensure smooth functionality across mobile platforms. This project demonstrates practical mobile app development using a no-code environment, focusing on user experience, workflow automation, and productivity enhancement.</p>
+        </div>
+        <div class="project-card">
+          <img src="Project 2.png" alt="Project Two" class="project-img" />
+          <h3>Purrfect Paws Salon (Website Development)</h3>
+          <p>Purrfect Paws Salon is a pet grooming booking system designed to provide pet owners with a streamlined way to schedule grooming services. The project combines interface design created in Figma with a functional implementation developed in NetBeans. The Figma prototype guided the layout, user flow, and visual design of the platform, while the NetBeans environment was used to build the backend logic, forms, and database connectivity. The system allows users to browse available services, input booking details, and manage appointments. This project highlights the integration of UI/UX design and software development, focusing on usability, form handling, and efficient service scheduling.</p>
+        </div>
+        <div class="project-card">
+          <img src="matlab.jpg" alt="Project Three" class="project-img" />
+          <h3>Automatic Pitch Recognition and Voice Classification System (DSP Development)</h3>
+          <p>This project implements an Automatic Pitch Recognition and Voice Classification system using Digital Signal Processing (DSP) techniques, developed on the MATLAB platform. The system processes both real-time audio input and pre-recorded voice samples uploaded by the user. Through signal acquisition, filtering, and frequency-domain analysis, the program extracts the pitch of the input signal and identifies voice characteristics for classification. MATLAB’s DSP toolset is utilized for feature extraction, spectral analysis, and algorithm implementation, enabling accurate detection of pitch patterns and differentiation between voice categories. The project demonstrates core DSP concepts such as signal preprocessing, Fourier analysis, feature engineering, and pattern classification within an interactive MATLAB environment.</p>
+        </div>
+      </div>
+      <div class="project-row">
+        <div class="project-card">
+          <img src="car.jpg" alt="Project Four" class="project-img" />
+          <h3>Line Follower Car (Embedded System Development)</h3>
+          <p>The Line Follower Car is an Arduino-based robotic vehicle designed to autonomously follow a predefined path. It uses infrared (IR) or reflective optical sensors to detect contrasts between the line and the surrounding surface. The Arduino processes real-time sensor data and adjusts the motors accordingly, allowing the car to correct its direction and remain on the track. This project demonstrates key concepts in robotics, including sensor integration, control logic, motor actuation, and autonomous navigation.</p>
+        </div>
+        <div class="project-card">
+          <img src="touch sensor.jpg" alt="Project Five" class="project-img" />
+          <h3>Sound Activated Alert System (Embedded System Development)</h3>
+          <p>The Sound-Activated Alert System is an Arduino-based project designed to respond to audio input using a sound sensor module. When the sensor detects a sound above a defined threshold, the Arduino processes the signal and triggers two outputs: a buzzer that emits an audible alert and an LED that blinks to provide a visual indication. The system demonstrates the use of analog/digital sensor readings, microcontroller logic, and output control to create a simple yet effective sound-responsive mechanism. This project highlights fundamental concepts in embedded systems, including sensor integration, threshold detection, and actuator coordination.</p>
+        </div>
+        <div class="project-card">
+          <img src="sampayan.jpg" alt="Project Six" class="project-img" />
+          <h3>Automatic Clothes Rack (Embedded System Development)</h3>
+          <p>The Automatic Clothes Rack is an Arduino-based system designed to protect laundry from unexpected weather conditions. It uses a rain or moisture sensor panel that detects water contact, triggering an automated response. When the sensor identifies rain or liquid, the Arduino processes the input and activates a servo motor, which retracts the clothes rack under a protective roof. Once the sensor detects dry conditions again, the system can return the rack to its original position.
+            This project demonstrates the integration of sensors, microcontroller logic, and actuators to create a practical, responsive, and fully automated household solution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <p>Want to collaborate? Let's build something amazing!</p>
+    <form class="contact-form" onsubmit="alert('Thank you for reaching out!'); return false;">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/rasminrui.perucho" target="_blank"><img src="facebook.png" alt="Facebook" /></a>
+      <a href="https://www.instagram.com/rsmnrui_/" target="_blank"><img src="instagram.png" alt="instagram" /></a>
+      <a href="https://www.linkedin.com/in/rasmin-rui-perucho-8b8480271/" target="_blank"><img src="link.png" alt="LinkedIn" /></a>
+      <a href="https://github.com/yourprofile" target="_blank"><img src="github.png" alt="GitHub" /></a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 RRP. — All Rights Reserved
+  </footer>
+
+  <script>
+    const words = ["Rasmin", "an Engineer", "a Designer", "a Developer"];
+    let i = 0, j = 0, currentWord = "", isDeleting = false;
+
+    function typeEffect() {
+      currentWord = words[i];
+      const typingElement = document.getElementById("typing");
+
+      if (!isDeleting) {
+        typingElement.textContent = currentWord.substring(0, j + 1);
+        j++;
+        if (j === currentWord.length) { isDeleting = true; setTimeout(typeEffect, 1500); return; }
+      } else {
+        typingElement.textContent = currentWord.substring(0, j - 1);
+        j--;
+        if (j === 0) { isDeleting = false; i = (i + 1) % words.length; }
+      }
+      setTimeout(typeEffect, isDeleting ? 80 : 120);
+    }
+
+    typeEffect();
+  </script>
+
+  <script>
+function openCert(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("certLightbox").style.display = "flex";
+}
+
+function closeCert() {
+  document.getElementById("certLightbox").style.display = "none";
+}
+</script>
+
+
+</body>
+</html>
